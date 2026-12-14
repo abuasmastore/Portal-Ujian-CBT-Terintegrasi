@@ -2841,7 +2841,7 @@ function doPost(e) {
             <div class="p-3.5 rounded-xl bg-skyaccent-50/70 border border-skyaccent-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div class="text-xs text-slate-700 space-y-1">
                 <div class="font-bold text-navy-900">Gunakan Template Excel Resmi</div>
-                <p>Format kolom: <strong>NISN | Nama Lengkap | Kelas</strong>. Template juga menyertakan daftar nama kelas yang valid.</p>
+                <p>Format kolom: <strong>NISN | Nama Lengkap | Kelas</strong>. Kolom NISN sudah diformat <strong>Teks</strong> agar angka 0 di awal tidak terhapus, dan template menyertakan daftar kelas valid.</p>
               </div>
               <button id="btn-dl-template-xlsx" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 shrink-0">
                 <i data-lucide="download" class="w-3.5 h-3.5"></i> Unduh Template (.xlsx)
@@ -2927,7 +2927,6 @@ function doPost(e) {
                   : `<select data-imp-idx="${idx}" class="imp-map-kelas w-full rounded-lg border border-amber-300 bg-white px-2 py-1 text-xs outline-none">
                       <option value="__SKIP__" ${r.targetKelasId === '__SKIP__' ? 'selected' : ''}>-- Lewati (Kelas "${esc(r.rawKelas || '-')}" tidak ada) --</option>
                       ${curKelas.map(k => `<option value="${esc(k.id)}" ${r.targetKelasId === k.id ? 'selected' : ''}>Pilih: ${esc(k.nama)}</option>`).join('')}
-                      ${r.rawKelas ? `<option value="__CREATE__" ${r.targetKelasId === '__CREATE__' ? 'selected' : ''}>+ Buat Kelas Baru "${esc(r.rawKelas)}"</option>` : ''}
                     </select>`
                 }
               </td>
@@ -2985,7 +2984,18 @@ function doPost(e) {
             ['0081234502', 'Contoh Siswa Dua', k2]
           ];
           const ws = window.XLSX.utils.aoa_to_sheet(wsData);
-          ws['!cols'] = [{ wch: 16 }, { wch: 28 }, { wch: 14 }];
+          ws['!cols'] = [{ wch: 18, z: '@' }, { wch: 28 }, { wch: 14 }];
+          for (let r = 2; r <= 500; r++) {
+            const addr = 'A' + r;
+            if (ws[addr]) {
+              ws[addr].t = 's';
+              ws[addr].v = String(ws[addr].v || '');
+              ws[addr].z = '@';
+            } else {
+              ws[addr] = { t: 's', v: '', z: '@' };
+            }
+          }
+          ws['!ref'] = 'A1:C500';
           window.XLSX.utils.book_append_sheet(wb, ws, 'Data_Siswa');
 
           const validKelasRows = [['Nama Kelas Valid (Gunakan Persis)', 'Wali Kelas']];
@@ -3012,7 +3022,7 @@ function doPost(e) {
               try {
                 const wb = window.XLSX.read(new Uint8Array(evt.target.result), { type: 'array' });
                 const sheetName = wb.SheetNames[0];
-                const matrix = window.XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1, defval: '' });
+                const matrix = window.XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1, defval: '', raw: false });
                 loadMatrixIntoPreview(matrix);
                 showToast(`File Excel dibaca (${parsedRows.length} baris siswa). Periksa pratinjau di bawah.`, 'info');
               } catch (err) {
@@ -3055,7 +3065,6 @@ function doPost(e) {
             return;
           }
 
-          const latestKelas = readStore(KEYS.KELAS, []);
           const latestSiswa = readStore(KEYS.SISWA, []);
           let added = 0;
           let updated = 0;
@@ -3066,15 +3075,7 @@ function doPost(e) {
               skipped++;
               return;
             }
-            let targetKId = r.targetKelasId;
-            if (targetKId === '__CREATE__') {
-              let existingK = findMatchingKelas(r.rawKelas, latestKelas);
-              if (!existingK) {
-                existingK = { id: uid('kls'), nama: r.rawKelas, waliKelas: '' };
-                latestKelas.push(existingK);
-              }
-              targetKId = existingK.id;
-            }
+            const targetKId = r.targetKelasId;
             const existingIdx = r.nisn ? latestSiswa.findIndex(x => getNisn(x) === r.nisn) : -1;
             if (existingIdx !== -1) {
               latestSiswa[existingIdx] = { ...latestSiswa[existingIdx], nisn: r.nisn, nis: r.nisn, nama: r.nama, kelasId: targetKId };
@@ -3085,7 +3086,6 @@ function doPost(e) {
             }
           });
 
-          writeStore(KEYS.KELAS, latestKelas);
           writeStore(KEYS.SISWA, latestSiswa);
           triggerAutoPushIfConfigured();
           closeModal();
