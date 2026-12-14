@@ -1,14 +1,16 @@
 <!DOCTYPE html>
-<html lang="id"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="cbt-gas-url" content="https://script.google.com/macros/s/AKfycby6Jef8XUDWSW1eyTz85d505WJNpGLkP0QKivQhEfvYdlQ0sPo1u8s_dkBn9E69o8SI/exec">
-  <title>CBT REMEDIAL INFORMATIKA KELAS VII — SMP NEGERI 18 BAUBAU</title>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="cbt-gas-url" content="" />
+  <title>CBT Remedial Informatika Kelas VII — SMP Negeri 18 Baubau</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
@@ -69,36 +71,40 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
         <!-- Logo Sekolah (Dinamis / Default SVG) -->
-        <div id="hdr-logo-box" class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white/10 border border-skyaccent-400/40 flex items-center justify-center shrink-0 overflow-hidden p-1"><svg class="w-6 h-6 text-skyaccent-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg></div>
+        <div id="hdr-logo-box" class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white/10 border border-skyaccent-400/40 flex items-center justify-center shrink-0 overflow-hidden p-1">
+          <svg class="w-6 h-6 text-skyaccent-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
         <div class="min-w-0">
           <h1 id="hdr-app-title" class="text-sm sm:text-base font-bold tracking-tight truncate">CBT REMEDIAL INFORMATIKA KELAS VII</h1>
-          <p id="hdr-app-subtitle" class="text-xs text-skyaccent-200 truncate">SMP NEGERI 18 BAUBAU • Tahun Pelajaran 2026/2027</p>
+          <p id="hdr-app-subtitle" class="text-xs text-skyaccent-200 truncate">SMP NEGERI 18 BAUBAU &bull; Tahun Pelajaran 2026/2027</p>
         </div>
       </div>
 
       <div id="header-actions" class="flex items-center gap-2">
-        <button id="btn-storage-info" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium text-skyaccent-100 transition"><span class="w-2 h-2 rounded-full bg-emerald-400"></span><span class="hidden sm:inline">GAS Terhubung</span></button>
-        <div id="header-user-badge" class="flex items-center gap-2">
-          <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-skyaccent-500/20 text-skyaccent-200 text-xs font-semibold">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="shield-check" class="lucide lucide-shield-check w-3.5 h-3.5"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg> Admin / Guru
-          </span>
-          <button id="btn-admin-logout" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-500/90 hover:bg-red-600 text-white text-xs font-semibold transition">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="log-out" class="lucide lucide-log-out w-3.5 h-3.5"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" x2="9" y1="12" y2="12"></line></svg> Keluar
-          </button>
-        </div>
+        <button id="btn-storage-info" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium text-skyaccent-100 transition">
+          <i data-lucide="cloud" class="w-3.5 h-3.5 text-skyaccent-400"></i>
+          <span class="hidden sm:inline">Database GAS</span>
+        </button>
+        <div id="header-user-badge" class="hidden items-center gap-2"></div>
       </div>
     </div>
   </header>
 
   <!-- MAIN CONTENT CONTAINER -->
-  <main id="app-main" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6"></main>
+  <main id="app-main" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <!-- Rendered dynamically by JS -->
+  </main>
 
   <!-- FOOTER -->
   <footer id="app-footer" class="bg-white border-t border-slate-200 py-4 mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <span id="ftr-branding">SMP NEGERI 18 BAUBAU — CBT REMEDIAL INFORMATIKA KELAS VII (Semester Ganjil 2026/2027)</span>
+      <span id="ftr-branding">&copy; 2026 SMP Negeri 18 Baubau &mdash; Ujian Remedial Informatika Kelas VII Semester Ganjil</span>
       <span class="flex items-center gap-1 text-slate-500">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="cloud" class="lucide lucide-cloud w-3.5 h-3.5 text-skyaccent-600"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path></svg>
+        <i data-lucide="cloud" class="w-3.5 h-3.5 text-skyaccent-600"></i>
         Didukung Database Google Apps Script (Google Sheets) &amp; Cache Lokal.
       </span>
     </div>
@@ -106,7 +112,9 @@
 
   <!-- MODAL CONTAINER -->
   <div id="modal-root" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/60 backdrop-blur-sm p-4">
-    <div id="modal-card" class="bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden border border-slate-200"></div>
+    <div id="modal-card" class="bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden border border-slate-200">
+      <!-- Dynamic Modal Content -->
+    </div>
   </div>
 
   <!-- TOAST CONTAINER -->
@@ -167,7 +175,7 @@
     // 1B. GOOGLE APPS SCRIPT (GAS) DATABASE CONNECTOR
     // =========================================================================
     const DEFAULT_GAS_CONFIG = {
-      webAppUrl: "https://script.google.com/macros/s/AKfycby6Jef8XUDWSW1eyTz85d505WJNpGLkP0QKivQhEfvYdlQ0sPo1u8s_dkBn9E69o8SI/exec",
+      webAppUrl: '',
       autoSync: true,
       lastSyncAt: null,
       lastSyncStatus: ''
@@ -230,7 +238,7 @@
         if (!res || !res.ok) throw new Error((res && res.error) || 'Gagal membaca data dari Google Sheets.');
         const d = res.data || {};
         if (Array.isArray(d.kelas) && d.kelas.length > 0) writeStore(KEYS.KELAS, d.kelas);
-        if (Array.isArray(d.siswa) && d.siswa.length > 0) writeStore(KEYS.SISWA, d.siswa);
+        if (Array.isArray(d.siswa) && d.siswa.length > 0) writeStore(KEYS.SISWA, d.siswa.map(s => ({ ...s, nisn: String(s.nisn || s.nis || '').trim(), nis: String(s.nis || s.nisn || '').trim() })));
         if (Array.isArray(d.soal) && d.soal.length > 0) writeStore(KEYS.SOAL, d.soal);
         if (d.pengaturan && typeof d.pengaturan === 'object' && Object.keys(d.pengaturan).length > 0) {
           const curP = readStore(KEYS.PENGATURAN, DEFAULT_PENGATURAN);
@@ -494,12 +502,12 @@ function doPost(e) {
     ];
 
     const DEFAULT_SISWA = [
-      { id: 'sis_1', nis: '262707001', nama: 'Ahmad Fauzan', kelasId: 'kls_7a' },
-      { id: 'sis_2', nis: '262707002', nama: 'Aulia Putri Maharani', kelasId: 'kls_7a' },
-      { id: 'sis_3', nis: '262707003', nama: 'Muhammad Rizky Pratama', kelasId: 'kls_7b' },
-      { id: 'sis_4', nis: '262707004', nama: 'Nurul Hidayah', kelasId: 'kls_7b' },
-      { id: 'sis_5', nis: '262707005', nama: 'Wa Ode Salsa Bila', kelasId: 'kls_7c' },
-      { id: 'sis_6', nis: '262707006', nama: 'La Ode Farhan', kelasId: 'kls_7c' }
+      { id: 'sis_1', nisn: '262707001', nis: '262707001', nama: 'Ahmad Fauzan', kelasId: 'kls_7a' },
+      { id: 'sis_2', nisn: '262707002', nis: '262707002', nama: 'Aulia Putri Maharani', kelasId: 'kls_7a' },
+      { id: 'sis_3', nisn: '262707003', nis: '262707003', nama: 'Muhammad Rizky Pratama', kelasId: 'kls_7b' },
+      { id: 'sis_4', nisn: '262707004', nis: '262707004', nama: 'Nurul Hidayah', kelasId: 'kls_7b' },
+      { id: 'sis_5', nisn: '262707005', nis: '262707005', nama: 'Wa Ode Salsa Bila', kelasId: 'kls_7c' },
+      { id: 'sis_6', nisn: '262707006', nis: '262707006', nama: 'La Ode Farhan', kelasId: 'kls_7c' }
     ];
 
     const DEFAULT_PENGATURAN = {
@@ -517,6 +525,7 @@ function doPost(e) {
       acakOpsi: true,
       tampilkanHasilSiswa: true,
       aktifkanPin: false,
+      pinMode: 'nisn',
       pinHash: ''
     };
 
@@ -1121,6 +1130,11 @@ function doPost(e) {
     // =========================================================================
     // 6. DATA HELPERS
     // =========================================================================
+    function getNisn(obj) {
+      if (!obj) return '';
+      return String(obj.nisn !== undefined && obj.nisn !== '' ? obj.nisn : (obj.nis || '')).trim();
+    }
+
     function getKelasMap() {
       const map = {};
       readStore(KEYS.KELAS, []).forEach(k => { map[k.id] = k; });
@@ -1142,7 +1156,8 @@ function doPost(e) {
         const best = attempts.reduce((acc, cur) => cur.nilaiAkhir > acc.nilaiAkhir ? cur : acc, attempts[0]);
         return {
           siswaId: s.id,
-          nis: s.nis,
+          nisn: getNisn(s),
+          nis: getNisn(s),
           namaSiswa: s.nama,
           kelasId: s.kelasId,
           kelasNama: kelasMap[s.kelasId] ? kelasMap[s.kelasId].nama : '-',
@@ -1266,7 +1281,8 @@ function doPost(e) {
         id: uid('ryt'),
         siswaId: session.siswaId,
         namaSiswa: siswa ? siswa.nama : 'Siswa',
-        nis: siswa ? siswa.nis : '-',
+        nisn: siswa ? (getNisn(siswa) || '-') : '-',
+        nis: siswa ? (getNisn(siswa) || '-') : '-',
         kelasNama,
         attemptNo: session.attemptNo,
         tanggal: new Date().toISOString(),
@@ -1663,6 +1679,7 @@ function doPost(e) {
       const siswaList = readStore(KEYS.SISWA, []);
       const kelasMap = getKelasMap();
       const pengaturan = readStore(KEYS.PENGATURAN, DEFAULT_PENGATURAN);
+      const pinMode = pengaturan.pinMode || (pengaturan.pinHash ? 'custom' : 'nisn');
 
       main.innerHTML = `
         <div class="max-w-lg mx-auto py-4">
@@ -1677,17 +1694,23 @@ function doPost(e) {
               </div>
               <div>
                 <h2 class="text-xl font-bold text-navy-900">Masuk Peserta Ujian</h2>
-                <p class="text-xs text-slate-500">Pilih nama Anda; kelas akan terisi otomatis.</p>
+                <p class="text-xs text-slate-500">Pilih atau cari nama/NISN Anda; kelas akan terisi otomatis.</p>
               </div>
             </div>
 
             <form id="student-login-form" class="space-y-4">
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">Filter Kelas (Opsional)</label>
-                <select id="stu-filter-kelas" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-skyaccent-500 focus:border-skyaccent-500 outline-none bg-white">
-                  <option value="ALL">Semua Kelas (${siswaList.length} siswa)</option>
-                  ${kelasList.map(k => `<option value="${esc(k.id)}">${esc(k.nama)}</option>`).join('')}
-                </select>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">Filter Kelas (Opsional)</label>
+                  <select id="stu-filter-kelas" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-skyaccent-500 focus:border-skyaccent-500 outline-none bg-white">
+                    <option value="ALL">Semua Kelas (${siswaList.length} siswa)</option>
+                    ${kelasList.map(k => `<option value="${esc(k.id)}">${esc(k.nama)}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">Cari Nama / NISN</label>
+                  <input id="stu-search-input" type="text" placeholder="Ketik nama atau NISN..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-skyaccent-500 focus:border-skyaccent-500 outline-none bg-white" />
+                </div>
               </div>
 
               <div>
@@ -1708,8 +1731,12 @@ function doPost(e) {
 
               ${pengaturan.aktifkanPin ? `
                 <div>
-                  <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">PIN Ujian <span class="text-red-500">*</span></label>
-                  <input id="stu-pin-input" type="password" required placeholder="Masukkan PIN dari guru" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-skyaccent-500 focus:border-skyaccent-500 outline-none" />
+                  <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
+                    ${pinMode === 'nisn' ? 'PIN Masuk (Masukkan NISN Anda)' : 'PIN Ujian'} <span class="text-red-500">*</span>
+                  </label>
+                  <input id="stu-pin-input" type="${pinMode === 'nisn' ? 'text' : 'password'}" required
+                    placeholder="${pinMode === 'nisn' ? 'Masukkan NISN Anda sebagai PIN' : 'Masukkan PIN dari guru'}"
+                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-skyaccent-500 focus:border-skyaccent-500 outline-none" />
                 </div>
               ` : ''}
 
@@ -1732,19 +1759,36 @@ function doPost(e) {
       };
 
       const filterSelect = document.getElementById('stu-filter-kelas');
+      const stuSearch = document.getElementById('stu-search-input');
       const stuSelect = document.getElementById('stu-select-id');
       const autoKelas = document.getElementById('stu-auto-kelas');
 
-      filterSelect.onchange = () => {
+      function refreshStudentDropdown() {
         const val = filterSelect.value;
-        const filtered = val === 'ALL' ? siswaList : siswaList.filter(s => s.kelasId === val);
-        stuSelect.innerHTML = `<option value="">-- Pilih Nama Anda --</option>` +
+        const q = stuSearch.value.trim().toLowerCase();
+        const filtered = siswaList.filter(s => {
+          const matchKelas = val === 'ALL' || s.kelasId === val;
+          const matchQ = !q || s.nama.toLowerCase().includes(q) || getNisn(s).toLowerCase().includes(q);
+          return matchKelas && matchQ;
+        });
+        const prevVal = stuSelect.value;
+        stuSelect.innerHTML = `<option value="">-- Pilih Nama Anda (${filtered.length}) --</option>` +
           filtered.map(s => {
             const kn = kelasMap[s.kelasId] ? kelasMap[s.kelasId].nama : '-';
             return `<option value="${esc(s.id)}">${esc(s.nama)} (${esc(kn)})</option>`;
           }).join('');
-        autoKelas.value = '';
-      };
+        if (filtered.length === 1) {
+          stuSelect.value = filtered[0].id;
+          autoKelas.value = kelasMap[filtered[0].kelasId] ? kelasMap[filtered[0].kelasId].nama : '';
+        } else if (filtered.some(s => s.id === prevVal)) {
+          stuSelect.value = prevVal;
+        } else {
+          autoKelas.value = '';
+        }
+      }
+
+      filterSelect.onchange = refreshStudentDropdown;
+      stuSearch.oninput = refreshStudentDropdown;
 
       stuSelect.onchange = () => {
         const s = siswaList.find(item => item.id === stuSelect.value);
@@ -1767,12 +1811,25 @@ function doPost(e) {
           showToast('Silakan pilih nama Anda terlebih dahulu.', 'warning');
           return;
         }
+        const selectedStudent = siswaList.find(s => s.id === selectedId);
         if (pengaturan.aktifkanPin) {
           const pinInput = document.getElementById('stu-pin-input').value.trim();
-          const pinInputHash = await hashSecret(pinInput);
-          if (pinInputHash !== pengaturan.pinHash) {
-            showToast('PIN ujian salah. Periksa kembali PIN dari guru.', 'error');
-            return;
+          if (pinMode === 'nisn') {
+            const expectedNisn = getNisn(selectedStudent);
+            if (!expectedNisn) {
+              showToast('NISN siswa belum terdaftar. Hubungi guru/admin.', 'error');
+              return;
+            }
+            if (pinInput !== expectedNisn) {
+              showToast('PIN (NISN) tidak sesuai dengan data siswa yang dipilih.', 'error');
+              return;
+            }
+          } else {
+            const pinInputHash = await hashSecret(pinInput);
+            if (pinInputHash !== pengaturan.pinHash) {
+              showToast('PIN ujian salah. Periksa kembali PIN dari guru.', 'error');
+              return;
+            }
           }
         }
         state.currentStudentId = selectedId;
@@ -1809,7 +1866,7 @@ function doPost(e) {
                 <div>
                   <span class="text-xs font-semibold uppercase tracking-wider text-skyaccent-600">Identitas Peserta</span>
                   <h2 class="text-xl font-extrabold text-navy-900">${esc(siswa.nama)}</h2>
-                  <p class="text-sm text-slate-600">Kelas <strong>${esc(kelasNama)}</strong> &bull; NIS: ${esc(siswa.nis || '-')}</p>
+                  <p class="text-sm text-slate-600">Kelas <strong>${esc(kelasNama)}</strong> &bull; NISN: ${esc(getNisn(siswa) || '-')}</p>
                 </div>
               </div>
               <div class="flex items-center gap-2">
@@ -2381,7 +2438,7 @@ function doPost(e) {
         { label: 'Total Siswa', val: siswaList.length, icon: 'users', cls: 'bg-skyaccent-50 text-skyaccent-700' },
         { label: 'Total Kelas', val: kelasList.length, icon: 'school', cls: 'bg-indigo-50 text-indigo-700' },
         { label: 'Sudah Mengikuti Ujian', val: sudahUjian, icon: 'user-check', cls: 'bg-emerald-50 text-emerald-700' },
-        { label: 'Belum Mengikuti Ujian', val: belumUjian, icon: 'user-x', cls: 'bg-amber-50 text-amber-700' },
+        { label: 'Belum Mengikuti Ujian', val: belumUjian, icon: 'user-x', cls: 'bg-amber-50 text-amber-700', action: 'belum-ujian' },
         { label: 'Rata-rata Nilai', val: rataRata, icon: 'trending-up', cls: 'bg-navy-900 text-skyaccent-400' },
         { label: 'Mencapai Ketuntasan', val: jumlahTuntas, icon: 'check-circle', cls: 'bg-emerald-100 text-emerald-800' },
         { label: 'Belum Mencapai Ketuntasan', val: jumlahBelumTuntas, icon: 'alert-circle', cls: 'bg-red-50 text-red-700' }
@@ -2391,10 +2448,11 @@ function doPost(e) {
         <div class="space-y-6">
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             ${cards.map(c => `
-              <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex items-center justify-between">
+              <div ${c.action ? `id="card-${c.action}" role="button" tabindex="0"` : ''} class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex items-center justify-between ${c.action ? 'cursor-pointer hover:border-amber-400 hover:shadow transition' : ''}">
                 <div>
                   <div class="text-xs font-semibold text-slate-500">${c.label}</div>
                   <div class="text-2xl font-extrabold text-navy-900 mt-1">${c.val}</div>
+                  ${c.action ? `<div class="text-[11px] font-semibold text-amber-700 mt-1">Lihat daftar &rarr;</div>` : ''}
                 </div>
                 <div class="w-11 h-11 rounded-2xl flex items-center justify-center ${c.cls}">
                   <i data-lucide="${c.icon}" class="w-5 h-5"></i>
@@ -2432,6 +2490,15 @@ function doPost(e) {
           </div>
         </div>
       `;
+
+      const cardBelum = document.getElementById('card-belum-ujian');
+      if (cardBelum) {
+        cardBelum.onclick = () => {
+          state.adminTab = 'hasil';
+          state.hasilSubTab = 'belum';
+          render();
+        };
+      }
 
       document.getElementById('btn-backup-json').onclick = () => {
         const payload = {
@@ -2597,25 +2664,29 @@ function doPost(e) {
       const kelasList = readStore(KEYS.KELAS, []);
       const kelasMap = getKelasMap();
       const allSiswa = readStore(KEYS.SISWA, []);
-      const q = state.adminFilters.siswaSearch.toLowerCase();
       const fk = state.adminFilters.siswaKelas;
 
-      const filtered = allSiswa.filter(s => {
-        const matchSearch = !q || s.nama.toLowerCase().includes(q) || (s.nis || '').toLowerCase().includes(q);
-        const matchKelas = fk === 'ALL' || s.kelasId === fk;
-        return matchSearch && matchKelas;
-      });
+      function getFilteredSiswa() {
+        const q = (state.adminFilters.siswaSearch || '').trim().toLowerCase();
+        const curFk = state.adminFilters.siswaKelas;
+        return allSiswa.filter(s => {
+          const nisnStr = getNisn(s).toLowerCase();
+          const matchSearch = !q || (s.nama || '').toLowerCase().includes(q) || nisnStr.includes(q);
+          const matchKelas = curFk === 'ALL' || s.kelasId === curFk;
+          return matchSearch && matchKelas;
+        });
+      }
 
       container.innerHTML = `
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 class="text-lg font-bold text-navy-900">Kelola Data Siswa (${allSiswa.length})</h3>
+              <h3 class="text-lg font-bold text-navy-900">Kelola Data Siswa (<span id="adm-siswa-count">${allSiswa.length}</span>)</h3>
               <p class="text-xs text-slate-500">Siswa yang ditambahkan akan langsung muncul di pilihan login siswa.</p>
             </div>
             <div class="flex flex-wrap gap-2">
               <button id="btn-import-siswa" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-navy-900 text-xs sm:text-sm font-semibold inline-flex items-center gap-2">
-                <i data-lucide="upload" class="w-4 h-4"></i> Impor CSV
+                <i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-600"></i> Impor Excel / CSV
               </button>
               <button id="btn-add-siswa" type="button" class="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2">
                 <i data-lucide="user-plus" class="w-4 h-4"></i> Tambah Siswa
@@ -2624,7 +2695,7 @@ function doPost(e) {
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <input id="adm-siswa-search" type="text" value="${esc(state.adminFilters.siswaSearch)}" placeholder="Cari nama atau NIS siswa..." class="rounded-xl border border-slate-300 px-3.5 py-2 text-sm outline-none focus:ring-2 focus:ring-skyaccent-500" />
+            <input id="adm-siswa-search" type="text" value="${esc(state.adminFilters.siswaSearch)}" placeholder="Cari nama atau NISN siswa..." class="rounded-xl border border-slate-300 px-3.5 py-2 text-sm outline-none focus:ring-2 focus:ring-skyaccent-500" />
             <select id="adm-siswa-kelas" class="rounded-xl border border-slate-300 px-3.5 py-2 text-sm outline-none bg-white">
               <option value="ALL">Semua Kelas</option>
               ${kelasList.map(k => `<option value="${esc(k.id)}" ${fk === k.id ? 'selected' : ''}>${esc(k.nama)}</option>`).join('')}
@@ -2635,43 +2706,17 @@ function doPost(e) {
             <table class="w-full text-sm text-left">
               <thead class="text-xs uppercase text-slate-500 bg-slate-50">
                 <tr>
-                  <th class="px-4 py-3 rounded-l-xl">NIS</th>
+                  <th class="px-4 py-3 rounded-l-xl">NISN</th>
                   <th class="px-4 py-3">Nama Lengkap</th>
                   <th class="px-4 py-3">Kelas</th>
                   <th class="px-4 py-3 rounded-r-xl text-right">Aksi</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-slate-100">
-                ${filtered.length === 0 ? `<tr><td colspan="4" class="px-4 py-6 text-center text-slate-400">Tidak ada data siswa yang cocok.</td></tr>` : filtered.map(s => `
-                  <tr>
-                    <td class="px-4 py-3 font-mono text-xs text-slate-600">${esc(s.nis || '-')}</td>
-                    <td class="px-4 py-3 font-semibold text-navy-900">${esc(s.nama)}</td>
-                    <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full bg-skyaccent-50 text-skyaccent-700 text-xs font-semibold">${esc(kelasMap[s.kelasId] ? kelasMap[s.kelasId].nama : '-')}</span></td>
-                    <td class="px-4 py-3 text-right space-x-1">
-                      <button type="button" data-edit-siswa="${esc(s.id)}" class="edit-siswa-btn p-2 rounded-lg text-navy-700 hover:bg-skyaccent-50"><i data-lucide="pencil" class="w-4 h-4"></i></button>
-                      <button type="button" data-del-siswa="${esc(s.id)}" class="del-siswa-btn p-2 rounded-lg text-red-600 hover:bg-red-50"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
-                    </td>
-                  </tr>
-                `).join('')}
-              </tbody>
+              <tbody id="adm-siswa-tbody" class="divide-y divide-slate-100"></tbody>
             </table>
           </div>
         </div>
       `;
-
-      document.getElementById('adm-siswa-search').oninput = (e) => {
-        state.adminFilters.siswaSearch = e.target.value;
-        renderAdminSiswa(container);
-        if (window.lucide) window.lucide.createIcons();
-        const el = document.getElementById('adm-siswa-search');
-        el.focus();
-        el.setSelectionRange(el.value.length, el.value.length);
-      };
-      document.getElementById('adm-siswa-kelas').onchange = (e) => {
-        state.adminFilters.siswaKelas = e.target.value;
-        renderAdminSiswa(container);
-        if (window.lucide) window.lucide.createIcons();
-      };
 
       function openSiswaForm(editObj = null) {
         openModal(`
@@ -2681,8 +2726,8 @@ function doPost(e) {
           </div>
           <form id="form-siswa" class="p-5 space-y-4">
             <div>
-              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">NIS</label>
-              <input id="inp-sis-nis" type="text" value="${esc(editObj ? editObj.nis : '')}" placeholder="Contoh: 262707010" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-skyaccent-500" />
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">NISN</label>
+              <input id="inp-sis-nisn" type="text" value="${esc(editObj ? getNisn(editObj) : '')}" placeholder="Contoh: 0081234501" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-skyaccent-500" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Nama Lengkap <span class="text-red-500">*</span></label>
@@ -2704,15 +2749,15 @@ function doPost(e) {
         document.getElementById('m-cancel-sis').onclick = closeModal;
         document.getElementById('form-siswa').onsubmit = (e) => {
           e.preventDefault();
-          const nis = document.getElementById('inp-sis-nis').value.trim();
+          const nisn = document.getElementById('inp-sis-nisn').value.trim();
           const nama = document.getElementById('inp-sis-nama').value.trim();
           const kelasId = document.getElementById('inp-sis-kelas').value;
           const list = readStore(KEYS.SISWA, []);
           if (editObj) {
             const idx = list.findIndex(x => x.id === editObj.id);
-            if (idx !== -1) list[idx] = { ...list[idx], nis, nama, kelasId };
+            if (idx !== -1) list[idx] = { ...list[idx], nisn, nis: nisn, nama, kelasId };
           } else {
-            list.push({ id: uid('sis'), nis, nama, kelasId });
+            list.push({ id: uid('sis'), nisn, nis: nisn, nama, kelasId });
           }
           writeStore(KEYS.SISWA, list);
           triggerAutoPushIfConfigured();
@@ -2722,82 +2767,329 @@ function doPost(e) {
         };
       }
 
+      function renderSiswaRows() {
+        const filtered = getFilteredSiswa();
+        const tbody = document.getElementById('adm-siswa-tbody');
+        const countEl = document.getElementById('adm-siswa-count');
+        if (countEl) {
+          countEl.textContent = (state.adminFilters.siswaSearch || state.adminFilters.siswaKelas !== 'ALL')
+            ? `${filtered.length} / ${allSiswa.length}`
+            : String(allSiswa.length);
+        }
+        tbody.innerHTML = filtered.length === 0
+          ? `<tr><td colspan="4" class="px-4 py-6 text-center text-slate-400">Tidak ada data siswa yang cocok.</td></tr>`
+          : filtered.map(s => `
+              <tr>
+                <td class="px-4 py-3 font-mono text-xs text-slate-600">${esc(getNisn(s) || '-')}</td>
+                <td class="px-4 py-3 font-semibold text-navy-900">${esc(s.nama)}</td>
+                <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full bg-skyaccent-50 text-skyaccent-700 text-xs font-semibold">${esc(kelasMap[s.kelasId] ? kelasMap[s.kelasId].nama : '-')}</span></td>
+                <td class="px-4 py-3 text-right space-x-1">
+                  <button type="button" data-edit-siswa="${esc(s.id)}" class="edit-siswa-btn p-2 rounded-lg text-navy-700 hover:bg-skyaccent-50"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+                  <button type="button" data-del-siswa="${esc(s.id)}" class="del-siswa-btn p-2 rounded-lg text-red-600 hover:bg-red-50"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                </td>
+              </tr>
+            `).join('');
+
+        tbody.querySelectorAll('.edit-siswa-btn').forEach(b => {
+          b.onclick = () => openSiswaForm(allSiswa.find(s => s.id === b.getAttribute('data-edit-siswa')));
+        });
+        tbody.querySelectorAll('.del-siswa-btn').forEach(b => {
+          b.onclick = () => {
+            const id = b.getAttribute('data-del-siswa');
+            const s = allSiswa.find(x => x.id === id);
+            showConfirmModal({
+              title: 'Hapus Siswa?',
+              message: `Yakin menghapus siswa <strong>${esc(s ? s.nama : '')}</strong>?`,
+              confirmText: 'Hapus',
+              confirmClass: 'bg-red-600 hover:bg-red-700 text-white',
+              onConfirm: () => {
+                writeStore(KEYS.SISWA, readStore(KEYS.SISWA, []).filter(x => x.id !== id));
+                triggerAutoPushIfConfigured();
+                showToast('Data siswa dihapus.', 'info');
+                render();
+              }
+            });
+          };
+        });
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      renderSiswaRows();
+
+      document.getElementById('adm-siswa-search').oninput = (e) => {
+        state.adminFilters.siswaSearch = e.target.value;
+        renderSiswaRows();
+      };
+      document.getElementById('adm-siswa-kelas').onchange = (e) => {
+        state.adminFilters.siswaKelas = e.target.value;
+        renderSiswaRows();
+      };
       document.getElementById('btn-add-siswa').onclick = () => openSiswaForm();
-      document.querySelectorAll('.edit-siswa-btn').forEach(b => {
-        b.onclick = () => openSiswaForm(allSiswa.find(s => s.id === b.getAttribute('data-edit-siswa')));
-      });
-      document.querySelectorAll('.del-siswa-btn').forEach(b => {
-        b.onclick = () => {
-          const id = b.getAttribute('data-del-siswa');
-          const s = allSiswa.find(x => x.id === id);
-          showConfirmModal({
-            title: 'Hapus Siswa?',
-            message: `Yakin menghapus siswa <strong>${esc(s ? s.nama : '')}</strong>?`,
-            confirmText: 'Hapus',
-            confirmClass: 'bg-red-600 hover:bg-red-700 text-white',
-            onConfirm: () => {
-              writeStore(KEYS.SISWA, readStore(KEYS.SISWA, []).filter(x => x.id !== id));
-              showToast('Data siswa dihapus.', 'info');
-              render();
-            }
-          });
-        };
-      });
 
       document.getElementById('btn-import-siswa').onclick = () => {
+        const curKelas = readStore(KEYS.KELAS, []);
+        const validKelasListText = curKelas.length
+          ? curKelas.map(k => `<span class="px-2 py-0.5 rounded-md bg-skyaccent-50 border border-skyaccent-200 text-navy-900 font-semibold">${esc(k.nama)}</span>`).join(' ')
+          : '<span class="text-red-600 font-semibold">Belum ada kelas di Data Kelas! Buat kelas terlebih dahulu.</span>';
+
         openModal(`
-          <div class="p-5 border-b border-slate-100 flex items-center justify-between">
-            <h3 class="font-bold text-lg text-navy-900">Impor Daftar Siswa (CSV)</h3>
+          <div class="p-5 border-b border-slate-100 flex items-center justify-between shrink-0">
+            <h3 class="font-bold text-lg text-navy-900">Impor Data Siswa (Excel / CSV)</h3>
             <button type="button" id="m-close-imp" class="p-1 rounded-lg hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
           </div>
-          <div class="p-5 space-y-4 text-sm">
-            <p class="text-slate-600 text-xs">Tempel baris CSV atau unggah file <code>.csv</code> dengan format: <strong>NIS,Nama Lengkap,Nama Kelas</strong> (contoh: <code>262707011,Budi Santoso,VII-A</code>). Jika nama kelas belum ada, sistem akan membuatnya otomatis.</p>
-            <input id="inp-csv-file" type="file" accept=".csv,.txt" class="block w-full text-xs text-slate-600" />
-            <textarea id="inp-csv-text" rows="6" placeholder="262707011,Budi Santoso,VII-A&#10;262707012,Citra Lestari,VII-B" class="w-full rounded-xl border border-slate-300 p-3 text-xs font-mono outline-none focus:ring-2 focus:ring-skyaccent-500"></textarea>
-            <div class="flex justify-end gap-2">
+          <div class="p-5 space-y-4 text-sm overflow-y-auto custom-scrollbar">
+            <div class="p-3.5 rounded-xl bg-skyaccent-50/70 border border-skyaccent-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="text-xs text-slate-700 space-y-1">
+                <div class="font-bold text-navy-900">Gunakan Template Excel Resmi</div>
+                <p>Format kolom: <strong>NISN | Nama Lengkap | Kelas</strong>. Template juga menyertakan daftar nama kelas yang valid.</p>
+              </div>
+              <button id="btn-dl-template-xlsx" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 shrink-0">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i> Unduh Template (.xlsx)
+              </button>
+            </div>
+
+            <div class="text-xs text-slate-600 space-y-1.5">
+              <div class="font-semibold text-navy-900">Daftar Kelas Terdaftar (harus sinkron dengan kolom Kelas):</div>
+              <div class="flex flex-wrap gap-1.5">${validKelasListText}</div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Unggah File Excel (.xlsx / .xls) atau CSV</label>
+                <input id="inp-excel-file" type="file" accept=".xlsx,.xls,.csv,.txt" class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:bg-navy-900 file:text-white file:text-xs file:font-semibold hover:file:bg-navy-800 cursor-pointer" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Atau Tempel Data CSV / Teks (NISN,Nama Lengkap,Kelas)</label>
+                <textarea id="inp-csv-text" rows="4" placeholder="0081234501,Budi Santoso,VII-A&#10;0081234502,Citra Lestari,VII-B" class="w-full rounded-xl border border-slate-300 p-3 text-xs font-mono outline-none focus:ring-2 focus:ring-skyaccent-500"></textarea>
+              </div>
+            </div>
+
+            <div id="imp-preview-wrap" class="hidden space-y-2 border-t border-slate-100 pt-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold text-navy-900">Pratinjau &amp; Validasi Sinkronisasi Kelas</span>
+                <span id="imp-preview-summary" class="text-xs font-semibold"></span>
+              </div>
+              <div class="max-h-52 overflow-y-auto border border-slate-200 rounded-xl">
+                <table class="w-full text-xs text-left">
+                  <thead class="bg-slate-50 text-slate-500 uppercase sticky top-0">
+                    <tr>
+                      <th class="px-3 py-2">NISN</th>
+                      <th class="px-3 py-2">Nama</th>
+                      <th class="px-3 py-2">Kelas File</th>
+                      <th class="px-3 py-2">Sinkron Data Kelas</th>
+                    </tr>
+                  </thead>
+                  <tbody id="imp-preview-tbody" class="divide-y divide-slate-100"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="flex justify-end gap-2 pt-2">
               <button type="button" id="m-cancel-imp" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-semibold">Batal</button>
               <button type="button" id="m-do-imp" class="px-5 py-2 rounded-xl bg-navy-900 text-white text-sm font-semibold hover:bg-navy-800">Impor Sekarang</button>
             </div>
           </div>
-        `);
+        `, 'max-w-3xl');
+
         document.getElementById('m-close-imp').onclick = closeModal;
         document.getElementById('m-cancel-imp').onclick = closeModal;
-        document.getElementById('inp-csv-file').onchange = (e) => {
+
+        let parsedRows = [];
+
+        function findMatchingKelas(rawName, kelasArr) {
+          const norm = String(rawName || '').trim().toLowerCase();
+          if (!norm) return null;
+          return kelasArr.find(k => k.nama.trim().toLowerCase() === norm) || null;
+        }
+
+        function renderImportPreview() {
+          const wrap = document.getElementById('imp-preview-wrap');
+          const tbody = document.getElementById('imp-preview-tbody');
+          const summary = document.getElementById('imp-preview-summary');
+          if (!parsedRows.length) {
+            wrap.classList.add('hidden');
+            return;
+          }
+          wrap.classList.remove('hidden');
+          const validCount = parsedRows.filter(r => r.targetKelasId && r.targetKelasId !== '__SKIP__').length;
+          const warnCount = parsedRows.length - validCount;
+          summary.innerHTML = `<span class="text-emerald-700">${validCount} siap diimpor</span>` +
+            (warnCount > 0 ? ` &bull; <span class="text-amber-700">${warnCount} kelas perlu disesuaikan/dilewati</span>` : '');
+
+          tbody.innerHTML = parsedRows.map((r, idx) => `
+            <tr class="${r.matched ? '' : 'bg-amber-50/70'}">
+              <td class="px-3 py-2 font-mono">${esc(r.nisn || '-')}</td>
+              <td class="px-3 py-2 font-semibold text-navy-900">${esc(r.nama)}</td>
+              <td class="px-3 py-2">${esc(r.rawKelas || '(kosong)')}</td>
+              <td class="px-3 py-2">
+                ${r.matched
+                  ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold">Cocok: ${esc(r.matchedNama)}</span>`
+                  : `<select data-imp-idx="${idx}" class="imp-map-kelas w-full rounded-lg border border-amber-300 bg-white px-2 py-1 text-xs outline-none">
+                      <option value="__SKIP__" ${r.targetKelasId === '__SKIP__' ? 'selected' : ''}>-- Lewati (Kelas "${esc(r.rawKelas || '-')}" tidak ada) --</option>
+                      ${curKelas.map(k => `<option value="${esc(k.id)}" ${r.targetKelasId === k.id ? 'selected' : ''}>Pilih: ${esc(k.nama)}</option>`).join('')}
+                      ${r.rawKelas ? `<option value="__CREATE__" ${r.targetKelasId === '__CREATE__' ? 'selected' : ''}>+ Buat Kelas Baru "${esc(r.rawKelas)}"</option>` : ''}
+                    </select>`
+                }
+              </td>
+            </tr>
+          `).join('');
+
+          tbody.querySelectorAll('.imp-map-kelas').forEach(sel => {
+            sel.onchange = () => {
+              const i = Number(sel.getAttribute('data-imp-idx'));
+              parsedRows[i].targetKelasId = sel.value;
+              const vCount = parsedRows.filter(r => r.targetKelasId && r.targetKelasId !== '__SKIP__').length;
+              const wCount = parsedRows.length - vCount;
+              summary.innerHTML = `<span class="text-emerald-700">${vCount} siap diimpor</span>` +
+                (wCount > 0 ? ` &bull; <span class="text-amber-700">${wCount} kelas perlu disesuaikan/dilewati</span>` : '');
+            };
+          });
+        }
+
+        function loadMatrixIntoPreview(matrix) {
+          parsedRows = [];
+          matrix.forEach((row, idx) => {
+            if (!Array.isArray(row)) return;
+            const c0 = String(row[0] !== undefined && row[0] !== null ? row[0] : '').trim();
+            const c1 = String(row[1] !== undefined && row[1] !== null ? row[1] : '').trim();
+            const c2 = String(row[2] !== undefined && row[2] !== null ? row[2] : '').trim();
+            if (!c0 && !c1) return;
+            if (idx === 0 && (c0.toLowerCase() === 'nisn' || c0.toLowerCase() === 'nis' || c1.toLowerCase().includes('nama'))) return;
+            const nisn = c0;
+            const nama = c1;
+            if (!nama) return;
+            const matchedK = findMatchingKelas(c2, curKelas);
+            parsedRows.push({
+              nisn,
+              nama,
+              rawKelas: c2,
+              matched: Boolean(matchedK),
+              matchedNama: matchedK ? matchedK.nama : '',
+              targetKelasId: matchedK ? matchedK.id : '__SKIP__'
+            });
+          });
+          renderImportPreview();
+        }
+
+        document.getElementById('btn-dl-template-xlsx').onclick = () => {
+          if (!window.XLSX) {
+            showToast('Library Excel belum termuat. Periksa koneksi internet Anda.', 'error');
+            return;
+          }
+          const k1 = curKelas[0] ? curKelas[0].nama : 'VII-A';
+          const k2 = curKelas[1] ? curKelas[1].nama : k1;
+          const wb = window.XLSX.utils.book_new();
+          const wsData = [
+            ['NISN', 'Nama Lengkap', 'Kelas'],
+            ['0081234501', 'Contoh Siswa Satu', k1],
+            ['0081234502', 'Contoh Siswa Dua', k2]
+          ];
+          const ws = window.XLSX.utils.aoa_to_sheet(wsData);
+          ws['!cols'] = [{ wch: 16 }, { wch: 28 }, { wch: 14 }];
+          window.XLSX.utils.book_append_sheet(wb, ws, 'Data_Siswa');
+
+          const validKelasRows = [['Nama Kelas Valid (Gunakan Persis)', 'Wali Kelas']];
+          curKelas.forEach(k => validKelasRows.push([k.nama, k.waliKelas || '-']));
+          const wsKelas = window.XLSX.utils.aoa_to_sheet(validKelasRows);
+          wsKelas['!cols'] = [{ wch: 30 }, { wch: 26 }];
+          window.XLSX.utils.book_append_sheet(wb, wsKelas, 'Daftar_Kelas_Valid');
+
+          window.XLSX.writeFile(wb, 'template_impor_siswa.xlsx');
+          showToast('Template Excel (.xlsx) berhasil diunduh.', 'success');
+        };
+
+        document.getElementById('inp-excel-file').onchange = (e) => {
           const f = e.target.files[0];
           if (!f) return;
-          const r = new FileReader();
-          r.onload = () => { document.getElementById('inp-csv-text').value = r.result; };
-          r.readAsText(f);
-        };
-        document.getElementById('m-do-imp').onclick = () => {
-          const text = document.getElementById('inp-csv-text').value.trim();
-          if (!text) return;
-          const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-          const curKelas = readStore(KEYS.KELAS, []);
-          const curSiswa = readStore(KEYS.SISWA, []);
-          let added = 0;
-
-          lines.forEach((line, idx) => {
-            const parts = line.split(/[;,]/).map(p => p.trim());
-            if (parts.length < 2) return;
-            if (idx === 0 && parts[0].toLowerCase() === 'nis') return;
-            const nis = parts[0];
-            const nama = parts[1];
-            const namaKelas = parts[2] || (curKelas[0] ? curKelas[0].nama : 'VII-A');
-            let kObj = curKelas.find(k => k.nama.toLowerCase() === namaKelas.toLowerCase());
-            if (!kObj) {
-              kObj = { id: uid('kls'), nama: namaKelas, waliKelas: '' };
-              curKelas.push(kObj);
+          const isExcel = /\.(xlsx|xls)$/i.test(f.name);
+          if (isExcel) {
+            if (!window.XLSX) {
+              showToast('Library Excel belum termuat. Gunakan CSV atau periksa koneksi.', 'error');
+              return;
             }
-            curSiswa.push({ id: uid('sis'), nis, nama, kelasId: kObj.id });
-            added++;
+            const r = new FileReader();
+            r.onload = (evt) => {
+              try {
+                const wb = window.XLSX.read(new Uint8Array(evt.target.result), { type: 'array' });
+                const sheetName = wb.SheetNames[0];
+                const matrix = window.XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1, defval: '' });
+                loadMatrixIntoPreview(matrix);
+                showToast(`File Excel dibaca (${parsedRows.length} baris siswa). Periksa pratinjau di bawah.`, 'info');
+              } catch (err) {
+                showToast('Gagal membaca file Excel: ' + err.message, 'error');
+              }
+            };
+            r.readAsArrayBuffer(f);
+          } else {
+            const r = new FileReader();
+            r.onload = () => {
+              document.getElementById('inp-csv-text').value = r.result;
+              const matrix = String(r.result || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean).map(l => l.split(/[;,]/));
+              loadMatrixIntoPreview(matrix);
+            };
+            r.readAsText(f);
+          }
+        };
+
+        document.getElementById('inp-csv-text').oninput = (e) => {
+          const text = e.target.value.trim();
+          if (!text) {
+            parsedRows = [];
+            renderImportPreview();
+            return;
+          }
+          const matrix = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean).map(l => l.split(/[;,]/));
+          loadMatrixIntoPreview(matrix);
+        };
+
+        document.getElementById('m-do-imp').onclick = () => {
+          if (!parsedRows.length) {
+            const text = document.getElementById('inp-csv-text').value.trim();
+            if (text) {
+              const matrix = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean).map(l => l.split(/[;,]/));
+              loadMatrixIntoPreview(matrix);
+            }
+          }
+          if (!parsedRows.length) {
+            showToast('Unggah file Excel/CSV atau tempel data siswa terlebih dahulu.', 'warning');
+            return;
+          }
+
+          const latestKelas = readStore(KEYS.KELAS, []);
+          const latestSiswa = readStore(KEYS.SISWA, []);
+          let added = 0;
+          let updated = 0;
+          let skipped = 0;
+
+          parsedRows.forEach(r => {
+            if (!r.targetKelasId || r.targetKelasId === '__SKIP__') {
+              skipped++;
+              return;
+            }
+            let targetKId = r.targetKelasId;
+            if (targetKId === '__CREATE__') {
+              let existingK = findMatchingKelas(r.rawKelas, latestKelas);
+              if (!existingK) {
+                existingK = { id: uid('kls'), nama: r.rawKelas, waliKelas: '' };
+                latestKelas.push(existingK);
+              }
+              targetKId = existingK.id;
+            }
+            const existingIdx = r.nisn ? latestSiswa.findIndex(x => getNisn(x) === r.nisn) : -1;
+            if (existingIdx !== -1) {
+              latestSiswa[existingIdx] = { ...latestSiswa[existingIdx], nisn: r.nisn, nis: r.nisn, nama: r.nama, kelasId: targetKId };
+              updated++;
+            } else {
+              latestSiswa.push({ id: uid('sis'), nisn: r.nisn, nis: r.nisn, nama: r.nama, kelasId: targetKId });
+              added++;
+            }
           });
 
-          writeStore(KEYS.KELAS, curKelas);
-          writeStore(KEYS.SISWA, curSiswa);
+          writeStore(KEYS.KELAS, latestKelas);
+          writeStore(KEYS.SISWA, latestSiswa);
           triggerAutoPushIfConfigured();
           closeModal();
-          showToast(`Berhasil mengimpor ${added} siswa.`, 'success');
+          showToast(`Impor selesai: ${added} ditambahkan, ${updated} diperbarui, ${skipped} dilewati.`, added + updated > 0 ? 'success' : 'warning');
           render();
         };
       };
@@ -3291,9 +3583,19 @@ Kunci: A</pre>
               <input id="set-aktif-pin" type="checkbox" ${p.aktifkanPin ? 'checked' : ''} class="w-4 h-4 rounded text-navy-900" />
               <span class="text-sm font-bold text-navy-900">Aktifkan PIN Masuk Ujian untuk Siswa</span>
             </label>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Set / Ubah PIN Ujian (disimpan dalam bentuk hash SHA-256)</label>
-              <input id="set-pin-baru" type="password" placeholder="${p.pinHash ? 'PIN sudah diatur (kosongkan jika tidak diubah)' : 'Masukkan PIN baru (misal: 182026)'}" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm outline-none" />
+            <div id="wrap-pin-options" class="space-y-2.5 pl-1 ${p.aktifkanPin ? '' : 'opacity-60'}">
+              <label class="flex items-center gap-2.5 cursor-pointer text-xs sm:text-sm text-slate-700">
+                <input type="radio" name="set-pin-mode" value="nisn" ${(p.pinMode || (p.pinHash ? 'custom' : 'nisn')) === 'nisn' ? 'checked' : ''} class="w-4 h-4 text-navy-900" />
+                <span><strong>Gunakan NISN Siswa sebagai PIN masuk</strong> (setiap siswa login memakai NISN masing-masing)</span>
+              </label>
+              <label class="flex items-center gap-2.5 cursor-pointer text-xs sm:text-sm text-slate-700">
+                <input type="radio" name="set-pin-mode" value="custom" ${(p.pinMode || (p.pinHash ? 'custom' : 'nisn')) === 'custom' ? 'checked' : ''} class="w-4 h-4 text-navy-900" />
+                <span><strong>Gunakan PIN Umum dari Guru</strong> (satu PIN bersama, disimpan sebagai hash SHA-256)</span>
+              </label>
+              <div id="wrap-pin-custom" class="${(p.pinMode || (p.pinHash ? 'custom' : 'nisn')) === 'custom' ? '' : 'hidden'} pt-1">
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Set / Ubah PIN Umum Guru</label>
+                <input id="set-pin-baru" type="password" placeholder="${p.pinHash ? 'PIN sudah diatur (kosongkan jika tidak diubah)' : 'Masukkan PIN baru (misal: 182026)'}" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm outline-none" />
+              </div>
             </div>
           </div>
 
@@ -3378,17 +3680,30 @@ Kunci: A</pre>
         showToast('Logo dihapus. Klik "Simpan Pengaturan" untuk menerapkan.', 'info');
       };
 
+      const setAktifPinEl = document.getElementById('set-aktif-pin');
+      const wrapPinOpts = document.getElementById('wrap-pin-options');
+      const wrapPinCustom = document.getElementById('wrap-pin-custom');
+      const pinModeRadios = document.querySelectorAll('input[name="set-pin-mode"]');
+      function syncPinUi() {
+        wrapPinOpts.classList.toggle('opacity-60', !setAktifPinEl.checked);
+        const selMode = (document.querySelector('input[name="set-pin-mode"]:checked') || {}).value || 'nisn';
+        wrapPinCustom.classList.toggle('hidden', selMode !== 'custom');
+      }
+      setAktifPinEl.onchange = syncPinUi;
+      pinModeRadios.forEach(r => { r.onchange = syncPinUi; });
+
       document.getElementById('form-pengaturan').onsubmit = async (e) => {
         e.preventDefault();
         const aktifPin = document.getElementById('set-aktif-pin').checked;
+        const pinMode = (document.querySelector('input[name="set-pin-mode"]:checked') || {}).value || 'nisn';
         const pinBaru = document.getElementById('set-pin-baru').value.trim();
         let pinHash = p.pinHash || '';
 
-        if (aktifPin) {
+        if (aktifPin && pinMode === 'custom') {
           if (pinBaru) {
             pinHash = await hashSecret(pinBaru);
           } else if (!pinHash) {
-            showToast('Masukkan PIN ujian baru karena fitur PIN diaktifkan.', 'warning');
+            showToast('Masukkan PIN umum baru karena mode PIN Umum dipilih.', 'warning');
             return;
           }
         }
@@ -3408,6 +3723,7 @@ Kunci: A</pre>
           acakOpsi: document.getElementById('set-acak-opsi').checked,
           tampilkanHasilSiswa: document.getElementById('set-tampil-hasil').checked,
           aktifkanPin: aktifPin,
+          pinMode: pinMode,
           pinHash: pinHash,
           adminPasswordHash: p.adminPasswordHash || (readStore(KEYS.AUTH, {}).adminPasswordHash || '')
         };
@@ -3447,32 +3763,57 @@ Kunci: A</pre>
     // --- ADMIN TAB 6: HASIL & RIWAYAT UJIAN ---
     function renderAdminHasil(container) {
       const kelasList = readStore(KEYS.KELAS, []);
+      const kelasMap = getKelasMap();
+      const siswaList = readStore(KEYS.SISWA, []);
       const riwayat = readStore(KEYS.RIWAYAT, []).slice().reverse();
       const hasilList = syncHasilUjian();
-      const q = state.adminFilters.hasilSearch.toLowerCase();
+      const sudahIds = new Set(hasilList.map(h => h.siswaId));
+      const belumUjianList = siswaList
+        .filter(s => !sudahIds.has(s.id))
+        .map(s => ({
+          id: s.id,
+          nisn: getNisn(s),
+          nama: s.nama,
+          kelasNama: kelasMap[s.kelasId] ? kelasMap[s.kelasId].nama : '-'
+        }));
+
       const fk = state.adminFilters.hasilKelas;
       const fs = state.adminFilters.hasilStatus;
 
-      const filteredRiwayat = riwayat.filter(r => {
-        const ms = !q || r.namaSiswa.toLowerCase().includes(q);
-        const mk = fk === 'ALL' || r.kelasNama === fk;
-        const mst = fs === 'ALL' || (fs === 'LULUS' ? r.lulus : !r.lulus);
-        return ms && mk && mst;
-      });
+      function getFilteredData() {
+        const q = (state.adminFilters.hasilSearch || '').trim().toLowerCase();
+        const curFk = state.adminFilters.hasilKelas;
+        const curFs = state.adminFilters.hasilStatus;
 
-      const filteredRingkasan = hasilList.filter(h => {
-        const ms = !q || h.namaSiswa.toLowerCase().includes(q);
-        const mk = fk === 'ALL' || h.kelasNama === fk;
-        const mst = fs === 'ALL' || (fs === 'LULUS' ? h.lulus : !h.lulus);
-        return ms && mk && mst;
-      });
+        const filteredRiwayat = riwayat.filter(r => {
+          const ms = !q || (r.namaSiswa || '').toLowerCase().includes(q) || getNisn(r).toLowerCase().includes(q);
+          const mk = curFk === 'ALL' || r.kelasNama === curFk;
+          const mst = curFs === 'ALL' || (curFs === 'LULUS' ? r.lulus : !r.lulus);
+          return ms && mk && mst;
+        });
+
+        const filteredRingkasan = hasilList.filter(h => {
+          const ms = !q || (h.namaSiswa || '').toLowerCase().includes(q) || getNisn(h).toLowerCase().includes(q);
+          const mk = curFk === 'ALL' || h.kelasNama === curFk;
+          const mst = curFs === 'ALL' || (curFs === 'LULUS' ? h.lulus : !h.lulus);
+          return ms && mk && mst;
+        });
+
+        const filteredBelum = belumUjianList.filter(b => {
+          const ms = !q || (b.nama || '').toLowerCase().includes(q) || (b.nisn || '').toLowerCase().includes(q);
+          const mk = curFk === 'ALL' || b.kelasNama === curFk;
+          return ms && mk;
+        });
+
+        return { filteredRiwayat, filteredRingkasan, filteredBelum };
+      }
 
       container.innerHTML = `
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h3 class="text-lg font-bold text-navy-900">Hasil &amp; Riwayat Ujian Siswa</h3>
-              <p class="text-xs text-slate-500">Pantau nilai akhir, ketuntasan, dan seluruh riwayat percobaan.</p>
+              <p class="text-xs text-slate-500">Pantau nilai akhir, ketuntasan, riwayat percobaan, dan siswa yang belum mengikuti ujian.</p>
             </div>
             <div class="flex flex-wrap gap-2">
               <button id="btn-download-csv" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2">
@@ -3491,106 +3832,174 @@ Kunci: A</pre>
             <button id="subtab-riwayat" type="button" class="px-4 py-2 rounded-xl text-xs font-bold ${state.hasilSubTab === 'riwayat' ? 'bg-navy-900 text-white' : 'bg-slate-100 text-slate-600'}">
               Semua Riwayat Percobaan (${riwayat.length})
             </button>
+            <button id="subtab-belum" type="button" class="px-4 py-2 rounded-xl text-xs font-bold ${state.hasilSubTab === 'belum' ? 'bg-amber-600 text-white' : 'bg-amber-50 text-amber-800 hover:bg-amber-100'}">
+              Belum Mengikuti Ujian (${belumUjianList.length})
+            </button>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <input id="adm-hasil-search" type="text" value="${esc(state.adminFilters.hasilSearch)}" placeholder="Cari nama siswa..." class="rounded-xl border border-slate-300 px-3.5 py-2 text-sm outline-none" />
+            <input id="adm-hasil-search" type="text" value="${esc(state.adminFilters.hasilSearch)}" placeholder="Cari nama atau NISN siswa..." class="rounded-xl border border-slate-300 px-3.5 py-2 text-sm outline-none focus:ring-2 focus:ring-skyaccent-500" />
             <select id="adm-hasil-kelas" class="rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-white outline-none">
               <option value="ALL">Semua Kelas</option>
               ${kelasList.map(k => `<option value="${esc(k.nama)}" ${fk === k.nama ? 'selected' : ''}>${esc(k.nama)}</option>`).join('')}
             </select>
-            <select id="adm-hasil-status" class="rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-white outline-none">
+            <select id="adm-hasil-status" ${state.hasilSubTab === 'belum' ? 'disabled' : ''} class="rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-white outline-none ${state.hasilSubTab === 'belum' ? 'opacity-50 cursor-not-allowed' : ''}">
               <option value="ALL">Semua Status</option>
               <option value="LULUS" ${fs === 'LULUS' ? 'selected' : ''}>Lulus</option>
               <option value="BELUM" ${fs === 'BELUM' ? 'selected' : ''}>Belum Lulus</option>
             </select>
           </div>
 
-          <div class="overflow-x-auto">
-            ${state.hasilSubTab === 'ringkasan' ? `
-              <table class="w-full text-sm text-left">
-                <thead class="text-xs uppercase text-slate-500 bg-slate-50">
-                  <tr>
-                    <th class="px-3 py-3 rounded-l-xl">Nama Siswa</th>
-                    <th class="px-3 py-3">Kelas</th>
-                    <th class="px-3 py-3">Tanggal Terakhir</th>
-                    <th class="px-3 py-3">Jml Percobaan</th>
-                    <th class="px-3 py-3">B / S / K</th>
-                    <th class="px-3 py-3">Nilai Akhir</th>
-                    <th class="px-3 py-3 rounded-r-xl">Status</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100">
-                  ${filteredRingkasan.length === 0 ? `<tr><td colspan="7" class="px-4 py-8 text-center text-slate-400">Belum ada hasil ujian.</td></tr>` : filteredRingkasan.map(h => `
-                    <tr>
-                      <td class="px-3 py-3 font-semibold text-navy-900">${esc(h.namaSiswa)}</td>
-                      <td class="px-3 py-3">${esc(h.kelasNama)}</td>
-                      <td class="px-3 py-3 text-xs text-slate-600">${esc(formatDateTime(h.tanggalTerakhir))}</td>
-                      <td class="px-3 py-3">${h.totalPercobaan}x</td>
-                      <td class="px-3 py-3 text-xs">${h.benarTerakhir} / ${h.salahTerakhir} / ${h.kosongTerakhir}</td>
-                      <td class="px-3 py-3 font-bold text-navy-900">${h.nilaiTerakhir}</td>
-                      <td class="px-3 py-3">${h.lulus ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Lulus</span>' : '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-800">Belum Lulus</span>'}</td>
-                    </tr>
-                  `).join('')}
-                </tbody>
-              </table>
-            ` : `
-              <table class="w-full text-sm text-left">
-                <thead class="text-xs uppercase text-slate-500 bg-slate-50">
-                  <tr>
-                    <th class="px-3 py-3 rounded-l-xl">Nama Siswa</th>
-                    <th class="px-3 py-3">Kelas</th>
-                    <th class="px-3 py-3">Tanggal Ujian</th>
-                    <th class="px-3 py-3">Percobaan</th>
-                    <th class="px-3 py-3">Benar</th>
-                    <th class="px-3 py-3">Salah</th>
-                    <th class="px-3 py-3">Kosong</th>
-                    <th class="px-3 py-3">Nilai</th>
-                    <th class="px-3 py-3 rounded-r-xl">Status</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100">
-                  ${filteredRiwayat.length === 0 ? `<tr><td colspan="9" class="px-4 py-8 text-center text-slate-400">Belum ada riwayat percobaan.</td></tr>` : filteredRiwayat.map(r => `
-                    <tr>
-                      <td class="px-3 py-3 font-semibold text-navy-900">${esc(r.namaSiswa)}</td>
-                      <td class="px-3 py-3">${esc(r.kelasNama)}</td>
-                      <td class="px-3 py-3 text-xs text-slate-600">${esc(formatDateTime(r.tanggal))}</td>
-                      <td class="px-3 py-3">Ke-${r.attemptNo}</td>
-                      <td class="px-3 py-3 text-emerald-700 font-semibold">${r.benar}</td>
-                      <td class="px-3 py-3 text-red-600 font-semibold">${r.salah}</td>
-                      <td class="px-3 py-3 text-slate-500">${r.kosong}</td>
-                      <td class="px-3 py-3 font-bold text-navy-900">${r.nilaiAkhir}</td>
-                      <td class="px-3 py-3">${r.lulus ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Lulus</span>' : '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-800">Belum Lulus</span>'}</td>
-                    </tr>
-                  `).join('')}
-                </tbody>
-              </table>
-            `}
-          </div>
+          <div id="adm-hasil-table-wrap" class="overflow-x-auto"></div>
         </div>
       `;
 
+      function renderHasilTable() {
+        const { filteredRiwayat, filteredRingkasan, filteredBelum } = getFilteredData();
+        const wrap = document.getElementById('adm-hasil-table-wrap');
+        if (state.hasilSubTab === 'belum') {
+          wrap.innerHTML = `
+            <table class="w-full text-sm text-left">
+              <thead class="text-xs uppercase text-slate-500 bg-slate-50">
+                <tr>
+                  <th class="px-3 py-3 rounded-l-xl">NISN</th>
+                  <th class="px-3 py-3">Nama Siswa</th>
+                  <th class="px-3 py-3">Kelas</th>
+                  <th class="px-3 py-3 rounded-r-xl">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${filteredBelum.length === 0 ? `<tr><td colspan="4" class="px-4 py-8 text-center text-slate-400">Semua siswa pada filter ini sudah mengikuti ujian.</td></tr>` : filteredBelum.map(b => `
+                  <tr>
+                    <td class="px-3 py-3 font-mono text-xs text-slate-600">${esc(b.nisn || '-')}</td>
+                    <td class="px-3 py-3 font-semibold text-navy-900">${esc(b.nama)}</td>
+                    <td class="px-3 py-3"><span class="px-2.5 py-1 rounded-full bg-skyaccent-50 text-skyaccent-700 text-xs font-semibold">${esc(b.kelasNama)}</span></td>
+                    <td class="px-3 py-3"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Belum Mengikuti Ujian</span></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          `;
+        } else if (state.hasilSubTab === 'ringkasan') {
+          wrap.innerHTML = `
+            <table class="w-full text-sm text-left">
+              <thead class="text-xs uppercase text-slate-500 bg-slate-50">
+                <tr>
+                  <th class="px-3 py-3 rounded-l-xl">NISN</th>
+                  <th class="px-3 py-3">Nama Siswa</th>
+                  <th class="px-3 py-3">Kelas</th>
+                  <th class="px-3 py-3">Tanggal Terakhir</th>
+                  <th class="px-3 py-3">Jml Percobaan</th>
+                  <th class="px-3 py-3">B / S / K</th>
+                  <th class="px-3 py-3">Nilai Akhir</th>
+                  <th class="px-3 py-3 rounded-r-xl">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${filteredRingkasan.length === 0 ? `<tr><td colspan="8" class="px-4 py-8 text-center text-slate-400">Belum ada hasil ujian.</td></tr>` : filteredRingkasan.map(h => `
+                  <tr>
+                    <td class="px-3 py-3 font-mono text-xs text-slate-600">${esc(getNisn(h) || '-')}</td>
+                    <td class="px-3 py-3 font-semibold text-navy-900">${esc(h.namaSiswa)}</td>
+                    <td class="px-3 py-3">${esc(h.kelasNama)}</td>
+                    <td class="px-3 py-3 text-xs text-slate-600">${esc(formatDateTime(h.tanggalTerakhir))}</td>
+                    <td class="px-3 py-3">${h.totalPercobaan}x</td>
+                    <td class="px-3 py-3 text-xs">${h.benarTerakhir} / ${h.salahTerakhir} / ${h.kosongTerakhir}</td>
+                    <td class="px-3 py-3 font-bold text-navy-900">${h.nilaiTerakhir}</td>
+                    <td class="px-3 py-3">${h.lulus ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Lulus</span>' : '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-800">Belum Lulus</span>'}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          `;
+        } else {
+          wrap.innerHTML = `
+            <table class="w-full text-sm text-left">
+              <thead class="text-xs uppercase text-slate-500 bg-slate-50">
+                <tr>
+                  <th class="px-3 py-3 rounded-l-xl">NISN</th>
+                  <th class="px-3 py-3">Nama Siswa</th>
+                  <th class="px-3 py-3">Kelas</th>
+                  <th class="px-3 py-3">Tanggal Ujian</th>
+                  <th class="px-3 py-3">Percobaan</th>
+                  <th class="px-3 py-3">Benar</th>
+                  <th class="px-3 py-3">Salah</th>
+                  <th class="px-3 py-3">Kosong</th>
+                  <th class="px-3 py-3">Nilai</th>
+                  <th class="px-3 py-3 rounded-r-xl">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${filteredRiwayat.length === 0 ? `<tr><td colspan="10" class="px-4 py-8 text-center text-slate-400">Belum ada riwayat percobaan.</td></tr>` : filteredRiwayat.map(r => `
+                  <tr>
+                    <td class="px-3 py-3 font-mono text-xs text-slate-600">${esc(getNisn(r) || '-')}</td>
+                    <td class="px-3 py-3 font-semibold text-navy-900">${esc(r.namaSiswa)}</td>
+                    <td class="px-3 py-3">${esc(r.kelasNama)}</td>
+                    <td class="px-3 py-3 text-xs text-slate-600">${esc(formatDateTime(r.tanggal))}</td>
+                    <td class="px-3 py-3">Ke-${r.attemptNo}</td>
+                    <td class="px-3 py-3 text-emerald-700 font-semibold">${r.benar}</td>
+                    <td class="px-3 py-3 text-red-600 font-semibold">${r.salah}</td>
+                    <td class="px-3 py-3 text-slate-500">${r.kosong}</td>
+                    <td class="px-3 py-3 font-bold text-navy-900">${r.nilaiAkhir}</td>
+                    <td class="px-3 py-3">${r.lulus ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Lulus</span>' : '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-800">Belum Lulus</span>'}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          `;
+        }
+      }
+
+      renderHasilTable();
+
       document.getElementById('subtab-ringkasan').onclick = () => { state.hasilSubTab = 'ringkasan'; renderAdminHasil(container); if (window.lucide) window.lucide.createIcons(); };
       document.getElementById('subtab-riwayat').onclick = () => { state.hasilSubTab = 'riwayat'; renderAdminHasil(container); if (window.lucide) window.lucide.createIcons(); };
+      document.getElementById('subtab-belum').onclick = () => { state.hasilSubTab = 'belum'; renderAdminHasil(container); if (window.lucide) window.lucide.createIcons(); };
 
       document.getElementById('adm-hasil-search').oninput = (e) => {
         state.adminFilters.hasilSearch = e.target.value;
-        renderAdminHasil(container);
-        if (window.lucide) window.lucide.createIcons();
-        const el = document.getElementById('adm-hasil-search');
-        el.focus();
-        el.setSelectionRange(el.value.length, el.value.length);
+        renderHasilTable();
       };
-      document.getElementById('adm-hasil-kelas').onchange = (e) => { state.adminFilters.hasilKelas = e.target.value; renderAdminHasil(container); if (window.lucide) window.lucide.createIcons(); };
-      document.getElementById('adm-hasil-status').onchange = (e) => { state.adminFilters.hasilStatus = e.target.value; renderAdminHasil(container); if (window.lucide) window.lucide.createIcons(); };
+      document.getElementById('adm-hasil-kelas').onchange = (e) => {
+        state.adminFilters.hasilKelas = e.target.value;
+        renderHasilTable();
+      };
+      document.getElementById('adm-hasil-status').onchange = (e) => {
+        state.adminFilters.hasilStatus = e.target.value;
+        renderHasilTable();
+      };
 
       document.getElementById('btn-download-csv').onclick = () => {
+        const { filteredRiwayat, filteredBelum } = getFilteredData();
+        if (state.hasilSubTab === 'belum') {
+          if (filteredBelum.length === 0) {
+            showToast('Tidak ada data siswa yang belum mengikuti ujian.', 'warning');
+            return;
+          }
+          const headers = ['NISN', 'Nama Siswa', 'Kelas', 'Status'];
+          const rows = filteredBelum.map(b => [
+            `"${String(b.nisn || '-').replace(/"/g, '""')}"`,
+            `"${String(b.nama).replace(/"/g, '""')}"`,
+            `"${String(b.kelasNama).replace(/"/g, '""')}"`,
+            '"Belum Mengikuti Ujian"'
+          ].join(','));
+          const csv = '﻿' + [headers.join(','), ...rows].join('\n');
+          const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'belum_mengikuti_ujian.csv';
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast('File CSV siswa belum ujian berhasil diunduh.', 'success');
+          return;
+        }
         if (filteredRiwayat.length === 0) {
           showToast('Tidak ada data hasil ujian untuk diunduh.', 'warning');
           return;
         }
-        const headers = ['Nama Siswa', 'Kelas', 'Tanggal Ujian', 'Percobaan Ke', 'Benar', 'Salah', 'Kosong', 'Nilai Akhir', 'Status'];
+        const headers = ['NISN', 'Nama Siswa', 'Kelas', 'Tanggal Ujian', 'Percobaan Ke', 'Benar', 'Salah', 'Kosong', 'Nilai Akhir', 'Status'];
         const rows = filteredRiwayat.map(r => [
+          `"${String(getNisn(r) || '-').replace(/"/g, '""')}"`,
           `"${String(r.namaSiswa).replace(/"/g, '""')}"`,
           `"${String(r.kelasNama).replace(/"/g, '""')}"`,
           `"${formatDateTime(r.tanggal)}"`,
@@ -3601,12 +4010,12 @@ Kunci: A</pre>
           r.nilaiAkhir,
           r.lulus ? 'Lulus' : 'Belum Lulus'
         ].join(','));
-        const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+        const csv = '﻿' + [headers.join(','), ...rows].join('\n');
         const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'hasil_cbt_remedial_informatika_vii.csv';
+        a.download = 'hasil_cbt_ujian.csv';
         a.click();
         URL.revokeObjectURL(url);
         showToast('File CSV hasil ujian berhasil diunduh.', 'success');
@@ -3908,5 +4317,5 @@ Kunci: A</pre>
     }
   })();
   </script>
-
-</body></html>
+</body>
+</html>
